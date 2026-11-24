@@ -34,7 +34,7 @@ PRD가 정한 넓은 범위(교육용, 일반 대중)는 그대로 둔다. 설�
 ## Capabilities and Constraints
 
 - 기능 범위, 단계별 계획, 데이터 모델은 [docs/PRD.md](docs/PRD.md)를, 데이터 출처와 이용 조건은 [docs/data-sources.md](docs/data-sources.md)를 따른다.
-- 스택: Next.js 16, React 19, MapLibre GL(지구본), Tailwind CSS 4. MVP에는 서버가 없고 데이터는 전부 `src/data/`의 정적 파일이다.
+- 스택: Next.js 16, React 19, Three.js(3D 지구본과 새 모델), Web Audio(합성 환경음), Tailwind CSS 4. MVP에는 서버가 없고 데이터는 전부 `src/data/`의 정적 파일이다.
 - 분포와 궤적은 문헌을 참고한 **근사 재구성**이다. 화면에 "재구성 예시"라고 반드시 표시하고, 실제 관측처럼 보이게 만들지 않는다.
 - 민감종 위치 보호: 정확한 번식지 좌표가 노출되거나 그런 인상을 주는 표현을 쓰지 않는다. 2단계 제보 기능에서는 PRD의 격자 공개 규칙을 적용한다.
 - MVP는 데스크톱 기준이다. 모바일 레이아웃은 3단계 후보지만, 데스크톱에서만 동작하는 구조로 굳히는 결정은 피한다. 탐조 입문자는 현장에서 휴대폰을 쓸 가능성이 크다.
@@ -54,7 +54,7 @@ PRD가 정한 넓은 범위(교육용, 일반 대중)는 그대로 둔다. 설�
 - 스토리 4편: `src/data/stories.ts`. 큰뒷부리도요, 가창오리, 붉은어깨도요, 저어새.
 - 국내 탐조지: `src/data/hotspots.ts`. 좌표는 대략적인 중심점이다.
 - 종 사진: `src/data/media.json`. Wikimedia Commons에서 가져왔고 사진마다 저작자와 라이선스를 기록한다. 화면에 반드시 표기한다.
-- 울음소리는 xeno-canto 종 페이지 링크만 건다. 앱 안에서 재생하지 않는다.
+- 울음소리: Wikimedia Commons에서 CC0·CC BY·CC BY-SA 녹음만 골라 앱 안에서 재생한다(`src/data/calls.json`). 녹음자, 라이선스, 원본, 자른 구간을 화면에 표시한다. NC·ND 녹음은 쓰지 않는다. 바람·파도·갯벌·날갯짓 소리는 녹음 없이 브라우저에서 합성한다. 소리는 기본으로 꺼져 있고 사용자가 켠다.
 - **없는 것:** 실제 관측 데이터, 사용자 후기, 이용 통계, 협력 기관. 화면이나 문구에서 지어내지 않는다.
 
 ## Product Principles

@@ -14,7 +14,7 @@ export const SPECIES: Species[] = [
     scientific: "Limosa lapponica",
     iucn: "NT",
     lengthCm: "37–41",
-    color: "#f59e0b",
+    color: "#d4b45e",
     koreaStatus: "나그네새",
     summary:
       "알래스카에서 뉴질랜드까지 태평양을 한 번도 쉬지 않고 건너는, 가장 긴 무착륙 비행으로 알려진 새입니다.",
@@ -42,7 +42,7 @@ export const SPECIES: Species[] = [
     scientific: "Calidris pygmaea",
     iucn: "CR",
     lengthCm: "14–16",
-    color: "#ef4444",
+    color: "#c99383",
     koreaStatus: "나그네새",
     summary:
       "숟가락 모양 부리를 가진 작은 도요새로, 전 세계에 수백 쌍만 남은 위급(CR) 종입니다.",
@@ -71,7 +71,7 @@ export const SPECIES: Species[] = [
     scientific: "Platalea minor",
     iucn: "EN",
     lengthCm: "60–78",
-    color: "#e5e7eb",
+    color: "#ece8df",
     koreaStatus: "여름철새",
     summary:
       "주걱 같은 부리를 물속에서 좌우로 저으며 먹이를 찾는 새. 번식 개체 대부분이 한국 서해안 무인도에서 태어납니다.",
@@ -101,7 +101,7 @@ export const SPECIES: Species[] = [
     scientific: "Grus monacha",
     iucn: "VU",
     lengthCm: "91–100",
-    color: "#94a3b8",
+    color: "#93a5c2",
     koreaStatus: "겨울철새",
     summary:
       "검은 몸에 흰 목을 가진 작은 두루미. 시베리아 습지에서 번식하고 일본 이즈미와 한국 순천만에서 겨울을 납니다.",
@@ -130,7 +130,7 @@ export const SPECIES: Species[] = [
     scientific: "Antigone vipio",
     iucn: "VU",
     lengthCm: "112–125",
-    color: "#cbd5e1",
+    color: "#bfa07c",
     koreaStatus: "겨울철새",
     summary:
       "회색 몸에 붉은 눈가를 가진 큰 두루미. 철원평야와 한강하구는 동아시아 재두루미의 중요한 월동·중간 기착지입니다.",
@@ -158,7 +158,7 @@ export const SPECIES: Species[] = [
     scientific: "Sibirionetta formosa",
     iucn: "LC",
     lengthCm: "39–43",
-    color: "#22c55e",
+    color: "#84b892",
     koreaStatus: "겨울철새",
     summary:
       "수십만 마리가 해 질 녘 한꺼번에 날아올라 하늘에 거대한 무늬를 그리는 오리. 세계 개체군 대부분이 한국에서 겨울을 납니다.",
@@ -187,7 +187,7 @@ export const SPECIES: Species[] = [
     scientific: "Hirundo rustica",
     iucn: "LC",
     lengthCm: "17–19",
-    color: "#38bdf8",
+    color: "#7fb2d4",
     koreaStatus: "여름철새",
     summary:
       "봄을 알리는 대표적인 여름철새. 처마 밑에 진흙 둥지를 짓고 번식한 뒤 동남아시아로 돌아갑니다.",
@@ -215,7 +215,7 @@ export const SPECIES: Species[] = [
     scientific: "Calidris tenuirostris",
     iucn: "EN",
     lengthCm: "26–28",
-    color: "#f97316",
+    color: "#d79a62",
     koreaStatus: "나그네새",
     summary:
       "호주 북서부에서 서해 갯벌까지 쉬지 않고 날아오는 도요새. 서해 갯벌 매립이 이 종의 감소와 직결되어 있습니다.",
@@ -242,7 +242,7 @@ export const SPECIES: Species[] = [
     scientific: "Cygnus cygnus",
     iucn: "LC",
     lengthCm: "140–165",
-    color: "#fafafa",
+    color: "#a6d6cc",
     koreaStatus: "겨울철새",
     summary:
       "노란 부리를 가진 커다란 흰 고니. 시베리아에서 번식하고 낙동강하구와 동해안 석호에서 겨울을 납니다.",
@@ -269,7 +269,7 @@ export const SPECIES: Species[] = [
     scientific: "Falco amurensis",
     iucn: "LC",
     lengthCm: "28–31",
-    color: "#a855f7",
+    color: "#b79bd1",
     koreaStatus: "나그네새",
     summary:
       "동아시아에서 아프리카 남부까지 바다를 건너는 작은 맹금. 맹금류 중 가장 긴 해상 이동을 하는 것으로 알려져 있습니다.",
