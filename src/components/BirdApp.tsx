@@ -8,10 +8,12 @@ import SpeciesCard from "./SpeciesCard";
 import ExplorePanel from "./ExplorePanel";
 import StoryPanel from "./StoryPanel";
 import KoreaPanel, { activeHotspotSpecies } from "./KoreaPanel";
+import StNotice from "./StNotice";
 import { SPECIES, SPECIES_BY_ID } from "@/data/species";
 import { TRACKS } from "@/data/tracks";
 import type { LngLat, Story } from "@/data/types";
 import { dayFromDate, doy, wrapDay } from "@/lib/time";
+import { ST_ENABLED } from "@/lib/stDistribution";
 
 type Mode = "explore" | "story" | "korea";
 
@@ -23,6 +25,7 @@ const MODES: { id: Mode; label: string }[] = [
 
 const KOREA_VIEW = { center: [127.6, 36.2] as LngLat, zoom: 5.4 };
 const WORLD_VIEW = { center: [135, 25] as LngLat, zoom: 1.5 };
+const APPROXIMATE_NOTE = "MVP 근사 데이터: 분포와 궤적은 공개 문헌을 참고해 단순화한 재구성이며 실제 관측값이 아닙니다.";
 
 export default function BirdApp() {
   const [mode, setMode] = useState<Mode>("explore");
@@ -237,9 +240,11 @@ export default function BirdApp() {
           onSpeedChange={setSpeed}
           onToday={() => jumpToDay(dayFromDate(new Date()))}
         />
-        <p className="inline-block rounded bg-slate-950/70 px-2 py-0.5 text-[10px] text-slate-400">
-          MVP 근사 데이터: 분포와 궤적은 공개 문헌을 참고해 단순화한 재구성이며 실제 관측값이 아닙니다.
-        </p>
+        {ST_ENABLED ? (
+          <StNotice approximateNote={APPROXIMATE_NOTE} />
+        ) : (
+          <p className="inline-block rounded bg-slate-950/70 px-2 py-0.5 text-[10px] text-slate-400">{APPROXIMATE_NOTE}</p>
+        )}
       </div>
     </main>
   );

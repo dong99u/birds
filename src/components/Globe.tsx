@@ -2,12 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
-import type { GeoJSONSource, StyleSpecification } from "maplibre-gl";
+import type { ExpressionSpecification, GeoJSONSource, StyleSpecification } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { FeatureCollection, Point } from "geojson";
 import type { LngLat, Species, Track } from "@/data/types";
 import { SPECIES, SPECIES_BY_ID } from "@/data/species";
 import { distributionAt, regionLabelsAt } from "@/lib/distribution";
+import { ST_ENABLED, loadStIndex, loadStSpecies, stDistributionAt, type StSpecies } from "@/lib/stDistribution";
 import { fullPaths, trackFeaturesAt } from "@/lib/tracks";
 
 // MapLibre v6는 워커 위치를 자기 import.meta.url로 찾는데, 번들러를 거치면 그 경로가 틀어진다
@@ -40,6 +41,17 @@ interface Props {
 function rgba(hex: string, alpha: number): string {
   const n = parseInt(hex.slice(1), 16);
   return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}
+
+const APPROX_INTENSITY: ExpressionSpecification = ["interpolate", ["linear"], ["zoom"], 0, 0.7, 6, 2];
+
+/**
+ * eBird 칸은 27 km 격자라 근사 분포보다 점이 훨씬 촘촘하다. 같은 세기를 쓰면 밀도가 1을 넘어 한 덩어리로 칠해진다.
+ * 반경 안에 들어오는 칸 수가 (반경 / 칸 간격)^2에 비례하므로, 줌마다 그 역수로 세기를 맞춘다. 칸을 묶은 파일은 칸 넓이만큼 키운다.
+ */
+function stIntensity(resolution: string): ExpressionSpecification {
+  const area = (parseFloat(resolution) / 27) ** 2;
+  return ["interpolate", ["exponential", 2], ["zoom"], 0, 0.04 * area, 3, 0.3 * area, 5, 0.7 * area, 7, 2.5 * area];
 }
 
 const colorOf = (id: string) => SPECIES_BY_ID[id].color;
@@ -81,7 +93,7 @@ function addOverlayLayers(map: maplibregl.Map) {
       filter: ["==", ["get", "species"], species.id],
       paint: {
         "heatmap-weight": ["get", "w"],
-        "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 0, 0.7, 6, 2],
+        "heatmap-intensity": APPROX_INTENSITY,
         "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 0, 7, 3, 16, 7, 40],
         "heatmap-color": [
           "interpolate",
@@ -178,10 +190,34 @@ function addOverlayLayers(map: maplibregl.Map) {
   });
 }
 
+/** eBird 파일이 있는 종은 실제 주간 개체량을, 나머지는 근사 분포를 쓴다. 읽는 중인 종은 잠시 비운다 */
+function speciesDistribution(
+  visibleSpecies: Species[],
+  day: number,
+  stIds: Set<string> | null,
+  stData: Record<string, StSpecies | null>,
+): FeatureCollection<Point> {
+  if (!ST_ENABLED) return distributionAt(visibleSpecies, day);
+  if (!stIds) return EMPTY as FeatureCollection<Point>;
+  const real: StSpecies[] = [];
+  const approx: Species[] = [];
+  for (const species of visibleSpecies) {
+    const data = stData[species.id];
+    if (!stIds.has(species.id) || data === null) approx.push(species);
+    else if (data) real.push(data);
+  }
+  const features = [...distributionAt(approx, day).features, ...stDistributionAt(real, day).features];
+  return { type: "FeatureCollection", features };
+}
+
 export default function Globe({ day, visibleSpecies, focusSpeciesId, tracks, hotspots, camera, onSelectSpecies }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [ready, setReady] = useState(false);
+  // eBird 파일이 있는 종 id (null = 목록을 읽는 중). 플래그가 꺼져 있으면 빈 집합이다
+  const [stIds, setStIds] = useState<Set<string> | null>(() => (ST_ENABLED ? null : new Set()));
+  // 종별 eBird 데이터. null이면 읽기에 실패해 근사 분포를 쓴다
+  const [stData, setStData] = useState<Record<string, StSpecies | null>>({});
   const onSelectRef = useRef(onSelectSpecies);
   useEffect(() => {
     onSelectRef.current = onSelectSpecies;
@@ -214,6 +250,21 @@ export default function Globe({ day, visibleSpecies, focusSpeciesId, tracks, hot
   }, []);
 
   useEffect(() => {
+    if (!ST_ENABLED) return;
+    loadStIndex().then((index) => setStIds(new Set(Object.keys(index.species))));
+  }, []);
+
+  useEffect(() => {
+    if (!stIds) return;
+    for (const species of visibleSpecies) {
+      if (!stIds.has(species.id)) continue;
+      loadStSpecies(species.id).then((data) =>
+        setStData((prev) => (species.id in prev ? prev : { ...prev, [species.id]: data })),
+      );
+    }
+  }, [stIds, visibleSpecies]);
+
+  useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map) return;
     const visible = new Set(visibleSpecies.map((s) => s.id));
@@ -225,15 +276,24 @@ export default function Globe({ day, visibleSpecies, focusSpeciesId, tracks, hot
     (map.getSource("track-full") as GeoJSONSource).setData(fullPaths(tracks, colorOf));
   }, [ready, visibleSpecies, focusSpeciesId, tracks]);
 
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ST_ENABLED || !ready || !map) return;
+    for (const species of SPECIES) {
+      const data = stData[species.id];
+      map.setPaintProperty(`heat-${species.id}`, "heatmap-intensity", data ? stIntensity(data.resolution) : APPROX_INTENSITY);
+    }
+  }, [ready, stData]);
+
   // 시간이 흐를 때마다 분포·궤적 갱신. 분포는 하루 단위로만 다시 계산한다
   const wholeDay = Math.floor(day);
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map) return;
-    (map.getSource("dist") as GeoJSONSource).setData(distributionAt(visibleSpecies, wholeDay));
+    (map.getSource("dist") as GeoJSONSource).setData(speciesDistribution(visibleSpecies, wholeDay, stIds, stData));
     const focus = focusSpeciesId ? [SPECIES_BY_ID[focusSpeciesId]] : [];
     (map.getSource("region-labels") as GeoJSONSource).setData(regionLabelsAt(focus, wholeDay));
-  }, [ready, visibleSpecies, focusSpeciesId, wholeDay]);
+  }, [ready, visibleSpecies, focusSpeciesId, wholeDay, stIds, stData]);
 
   useEffect(() => {
     const map = mapRef.current;
