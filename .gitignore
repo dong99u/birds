@@ -44,3 +44,12 @@ next-env.d.ts
 .claude/settings.local.json
 .impeccable/*.local.json
 .impeccable/hook.cache.json
+
+# eBird Status & Trends data (licence: no web use without Cornell Lab's written consent)
+# raw downloads and every derived file stay local
+/data/ebirdst/
+/public/data/st/
+*.tif
+*.tiff
+.Rhistory
+.RData
