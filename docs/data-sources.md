@@ -27,9 +27,35 @@ Wikipedia API는 요청이 몰리면 HTTP 429를 돌려준다. 스크립트는 �
 ### eBird Status & Trends
 
 - 내용은 종별 주간 상대 개체량 래스터다. 연 1회 갱신된다.
-- 접근하려면 Cornell Lab of Ornithology에 접근 키를 신청한다. 신청 페이지는 `https://ebird.org/st/request`다.
 - 내려받을 때는 R 패키지 `ebirdst`를 쓴다.
-- 이용 조건은 비상업적 이용과 출처 표기다. 교육용 공개 서비스가 허용 범위에 드는지 신청할 때 확인한다.
+- 접근 키는 2026년 11월 24일에 받았고 2027년 5월 22일에 만료된다. 키는 저장소에 넣지 않고 로컬 `.env.local`의 `EBIRDST_KEY`에 둔다. `.env*`는 `.gitignore`에 들어 있다.
+- 신청 내용은 다음과 같다. 비상업, 개인 프로젝트, 용도는 웹사이트와 교육, 종 수는 11~25종이다. 웹 사용에 대한 서면 허가 연락을 요청했다.
+
+#### 웹사이트 사용에는 서면 허가가 필요하다
+
+이용약관(2023년 10월 30일 판) 3절은 용도별 허용 범위를 정한다. 여러 용도에 해당하면 가장 엄격한 용도의 조건을 따른다. 이 서비스에 해당하는 두 용도는 다음과 같다.
+
+| 용도 | Data Products 사용 |
+| --- | --- |
+| 교육 자료, 비영리 소프트웨어 포함 | 100종까지 인용 표기와 함께 쓸 수 있다 |
+| 웹사이트, 웹 플랫폼, 모바일 앱 | Cornell Lab의 사전 서면 동의 없이는 쓸 수 없다 |
+
+웹사이트 조건이 더 엄격하므로, 키가 있어도 Cornell Lab의 서면 허가를 받기 전에는 이 데이터로 만든 분포를 공개 사이트에 올리지 않는다. 로컬에서 파이프라인을 만들고 시험하는 일은 허가를 기다리는 동안 진행한다. 허가 문의는 `ebird@cornell.edu`로 한다.
+
+#### 허가를 받으면 화면에 넣어야 하는 것
+
+- 권장 인용문 전체와 DOI. 인용문은 `https://ebird.org/science/status-and-trends/recommended-citation`에 있다.
+- `https://ebird.org/science/status-and-trends` 링크
+- 다음 면책 문구 원문
+
+> This material uses data from the eBird Status and Trends Project at the Cornell Lab of Ornithology, eBird.org. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the Cornell Lab of Ornithology.
+
+#### 허가를 받지 못하면
+
+다음 대안 중에서 고른다.
+
+- GBIF의 CC0, CC BY 관찰 기록으로 주간 분포를 직접 추정한다. 표본 편향 보정이 필요하다.
+- 지금처럼 문헌 기반 근사 분포를 유지하고, 국내 구간만 국립생물자원관 센서스로 보정한다.
 
 ### eBird API 2.0
 
