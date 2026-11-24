@@ -10,7 +10,9 @@
 | 개체 궤적 | `src/data/tracks.ts` | 위성추적 연구 사례의 경로와 시기를 참고해 재구성 | 실제 개체 기록이 아니다 |
 | 탐조지 | `src/data/hotspots.ts` | 국내 주요 탐조지 | 좌표는 대략적인 중심점이다 |
 | 종 사진 | `src/data/media.json` | Wikimedia Commons | 사진마다 저작자와 라이선스를 저장하고 화면에 표시한다 |
-| 기본 지도 | OpenFreeMap `dark` 스타일 | OpenStreetMap, OpenMapTiles | 지도 오른쪽 아래에 저작권 표시가 자동으로 붙는다 |
+| 울음소리 | `src/data/calls.json`, `public/audio/calls/` | Wikimedia Commons | CC0, CC BY, CC BY-SA 녹음만 쓴다. 녹음자, 라이선스, 원본 링크, 자른 구간을 저장하고 종 카드에 표시한다 |
+| 해안선 | `public/geo/` | Natural Earth 1:50m(전 세계), 1:10m(한반도·서해), world-atlas 패키지 | 퍼블릭 도메인. `node scripts/build-land.mjs`로 다시 만든다 |
+| 서해 갯벌 띠 | `src/lib/globe/texture.ts` | 서해(황해) 해안선을 따라 그린 대략적 범위 | 실제 갯벌 경계 자료가 아니다. 범례에 "대략적 범위"로 표시한다 |
 
 ### 사진 갱신
 
@@ -88,7 +90,8 @@ NEXT_PUBLIC_DATA_SOURCE=ebirdst npm run dev
 
 - 내용은 새 울음소리 녹음이다.
 - 녹음마다 Creative Commons 라이선스가 다르다. 비상업(NC)이나 변경금지(ND) 조건이 붙은 녹음이 많다.
-- 지금은 종 페이지 링크만 건다. 앱 안에서 재생하려면 녹음별 라이선스를 저장하고 표시해야 한다. API v3는 키가 필요하다.
+- 앱 안에서 재생하는 녹음은 xeno-canto가 아니라 Wikimedia Commons에서 가져온다. Commons에 올라온 xeno-canto 녹음 가운데 라이선스가 맞는 것도 여기 포함된다. 종 카드에는 "더 많은 녹음" 링크로 xeno-canto 종 페이지를 건다.
+- xeno-canto API v3는 키가 필요하다. 직접 가져오려면 NC·ND 녹음을 걸러 내고 녹음별 라이선스를 저장해야 한다.
 
 ### 국내 자료
 

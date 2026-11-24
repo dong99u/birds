@@ -1,0 +1,677 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-24T03:34:25.380Z",
+  "title": "Design System: 철새의 길",
+  "extensions": {
+    "colorMeta": {
+      "glasswort": {
+        "role": "primary",
+        "displayName": "칠면초 붉은색 (Glasswort Red)",
+        "canonical": "#a8322d",
+        "tonalRamp": [
+          "#190504",
+          "#401613",
+          "#6e2723",
+          "#a13a34",
+          "#c75d54",
+          "#de8c82",
+          "#f2b9b2",
+          "#ffe5e1"
+        ]
+      },
+      "glasswort-hover": {
+        "role": "primary",
+        "displayName": "칠면초 밝힘 (Glasswort Hover)",
+        "canonical": "#bd3d36",
+        "tonalRamp": [
+          "#190403",
+          "#411411",
+          "#712520",
+          "#a43630",
+          "#cb5a50",
+          "#e18a80",
+          "#f4b8b0",
+          "#ffe5e0"
+        ]
+      },
+      "glasswort-pressed": {
+        "role": "primary",
+        "displayName": "칠면초 누름 (Glasswort Pressed)",
+        "canonical": "#93292a",
+        "tonalRamp": [
+          "#180505",
+          "#3e1716",
+          "#6b2a28",
+          "#9c3f3c",
+          "#c2615c",
+          "#d98e88",
+          "#eebab6",
+          "#ffe6e3"
+        ]
+      },
+      "glasswort-light": {
+        "role": "primary",
+        "displayName": "칠면초 밝힘 (Glasswort Light)",
+        "canonical": "#e0705f",
+        "tonalRamp": [
+          "#180504",
+          "#3e1812",
+          "#6b2b22",
+          "#9c4033",
+          "#c26253",
+          "#da8f82",
+          "#efbbb2",
+          "#ffe6e0"
+        ]
+      },
+      "tide": {
+        "role": "secondary",
+        "displayName": "물빛 청록 (Tide Teal)",
+        "canonical": "#2f6f73",
+        "tonalRamp": [
+          "#040d0e",
+          "#13292b",
+          "#24494b",
+          "#356b6f",
+          "#578d90",
+          "#86aeb0",
+          "#b5cfd0",
+          "#e3f2f3"
+        ]
+      },
+      "tide-light": {
+        "role": "secondary",
+        "displayName": "밝은 물빛 (Tide Light)",
+        "canonical": "#6fa7a3",
+        "tonalRamp": [
+          "#050d0d",
+          "#162928",
+          "#284947",
+          "#3b6b68",
+          "#5d8d89",
+          "#8aadaa",
+          "#b7cfcd",
+          "#e4f2f1"
+        ]
+      },
+      "mud": {
+        "role": "neutral",
+        "displayName": "갯벌 진흙 (Mud)",
+        "canonical": "#3b3833",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#44423e",
+          "#64615c",
+          "#85827d",
+          "#a7a5a1",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "mud-band": {
+        "role": "neutral",
+        "displayName": "물때띠 (Mud Band)",
+        "canonical": "#302d28",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#44423e",
+          "#64615c",
+          "#85827d",
+          "#a7a5a1",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "mud-deep": {
+        "role": "neutral",
+        "displayName": "깊은 진흙 (Mud Deep)",
+        "canonical": "#26241f",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#43423e",
+          "#63615c",
+          "#84827d",
+          "#a6a5a1",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "mud-ink": {
+        "role": "neutral",
+        "displayName": "먹 진흙 (Mud Ink)",
+        "canonical": "#1b1915",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#43423f",
+          "#63615d",
+          "#84827d",
+          "#a6a5a1",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "silt": {
+        "role": "neutral",
+        "displayName": "은회 갯벌 (Silt)",
+        "canonical": "#8c8a82",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262522",
+          "#43423d",
+          "#63615b",
+          "#84827b",
+          "#a6a5a0",
+          "#cac9c5",
+          "#efeeec"
+        ]
+      },
+      "shell": {
+        "role": "neutral",
+        "displayName": "조개껍질 흰색 (Shell)",
+        "canonical": "#e9e6df",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#43423e",
+          "#63615c",
+          "#84827c",
+          "#a7a5a0",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "shell-dim": {
+        "role": "neutral",
+        "displayName": "바랜 조개껍질 (Shell Dim)",
+        "canonical": "#bab5aa",
+        "tonalRamp": [
+          "#0c0b09",
+          "#262521",
+          "#44423c",
+          "#656158",
+          "#868279",
+          "#a8a59e",
+          "#cbc9c4",
+          "#f0eeeb"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "괘선 (Rule)",
+        "canonical": "rgb(233 230 223 / 0.14)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#43423e",
+          "#63615c",
+          "#84827c",
+          "#a7a5a0",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "진한 괘선 (Rule Strong)",
+        "canonical": "rgb(233 230 223 / 0.3)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#43423e",
+          "#63615c",
+          "#84827c",
+          "#a7a5a0",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "zebra": {
+        "role": "neutral",
+        "displayName": "줄진흙 (Zebra)",
+        "canonical": "rgb(38 36 31 / 0.5)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#43423e",
+          "#63615c",
+          "#84827d",
+          "#a6a5a1",
+          "#cac9c6",
+          "#efeeed"
+        ]
+      },
+      "sea": {
+        "role": "neutral",
+        "displayName": "바다 (Sea)",
+        "canonical": "#1b3c3e",
+        "tonalRamp": [
+          "#070c0d",
+          "#1c2828",
+          "#324647",
+          "#4a6769",
+          "#6b898b",
+          "#93aaab",
+          "#bdcdcd",
+          "#e7f1f1"
+        ]
+      },
+      "sea-polar": {
+        "role": "neutral",
+        "displayName": "극지 바다 (Sea Polar)",
+        "canonical": "#132729",
+        "tonalRamp": [
+          "#080c0c",
+          "#1f2728",
+          "#384546",
+          "#526567",
+          "#738789",
+          "#99a8aa",
+          "#c1cbcc",
+          "#eaf0f0"
+        ]
+      },
+      "land": {
+        "role": "neutral",
+        "displayName": "땅 (Land)",
+        "canonical": "#5d5850",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272522",
+          "#45413d",
+          "#656159",
+          "#86827a",
+          "#a8a49f",
+          "#cbc9c5",
+          "#f0eeec"
+        ]
+      },
+      "flat": {
+        "role": "neutral",
+        "displayName": "밝은 갯벌 (Flat)",
+        "canonical": "#b9b3a6",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272521",
+          "#45423a",
+          "#666156",
+          "#878277",
+          "#a8a59c",
+          "#cbc9c3",
+          "#f0eeeb"
+        ]
+      },
+      "species-01-bar-tailed-godwit": {
+        "role": "tertiary",
+        "displayName": "종 색 01 bar tailed godwit",
+        "canonical": "#d4b45e",
+        "tonalRamp": [
+          "#100a01",
+          "#2e2405",
+          "#523f06",
+          "#785e05",
+          "#9a7f34",
+          "#b7a36f",
+          "#d6c8a6",
+          "#f6eeda"
+        ]
+      },
+      "species-02-spoon-billed-sandpiper": {
+        "role": "tertiary",
+        "displayName": "종 색 02 spoon billed sandpiper",
+        "canonical": "#c99383",
+        "tonalRamp": [
+          "#120906",
+          "#32201b",
+          "#583930",
+          "#805548",
+          "#a47668",
+          "#c09c91",
+          "#dcc3bc",
+          "#faebe6"
+        ]
+      },
+      "species-03-black-faced-spoonbill": {
+        "role": "tertiary",
+        "displayName": "종 색 03 black faced spoonbill",
+        "canonical": "#ece8df",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262522",
+          "#44423d",
+          "#64615a",
+          "#85827b",
+          "#a7a59f",
+          "#cbc9c5",
+          "#efeeec"
+        ]
+      },
+      "species-04-hooded-crane": {
+        "role": "tertiary",
+        "displayName": "종 색 04 hooded crane",
+        "canonical": "#93a5c2",
+        "tonalRamp": [
+          "#080b10",
+          "#1f252f",
+          "#384253",
+          "#536279",
+          "#74839c",
+          "#9aa6b9",
+          "#c2cad7",
+          "#eaeff7"
+        ]
+      },
+      "species-05-white-naped-crane": {
+        "role": "tertiary",
+        "displayName": "종 색 05 white naped crane",
+        "canonical": "#bfa07c",
+        "tonalRamp": [
+          "#0f0a05",
+          "#2d2317",
+          "#503e2a",
+          "#755c3e",
+          "#977d5f",
+          "#b6a18a",
+          "#d4c7b7",
+          "#f5ede4"
+        ]
+      },
+      "species-06-baikal-teal": {
+        "role": "tertiary",
+        "displayName": "종 색 06 baikal teal",
+        "canonical": "#84b892",
+        "tonalRamp": [
+          "#050e07",
+          "#182a1d",
+          "#2c4a35",
+          "#426d4e",
+          "#628f6e",
+          "#8eaf96",
+          "#bad0bf",
+          "#e5f2e8"
+        ]
+      },
+      "species-07-barn-swallow": {
+        "role": "tertiary",
+        "displayName": "종 색 07 barn swallow",
+        "canonical": "#7fb2d4",
+        "tonalRamp": [
+          "#050c12",
+          "#162733",
+          "#284659",
+          "#3c6782",
+          "#5d88a5",
+          "#8aaac0",
+          "#b7cddc",
+          "#e4f1fa"
+        ]
+      },
+      "species-08-great-knot": {
+        "role": "tertiary",
+        "displayName": "종 색 08 great knot",
+        "canonical": "#d79a62",
+        "tonalRamp": [
+          "#130902",
+          "#34200c",
+          "#5b3918",
+          "#855423",
+          "#a97646",
+          "#c49c79",
+          "#dfc4ac",
+          "#fcebdd"
+        ]
+      },
+      "species-09-whooper-swan": {
+        "role": "tertiary",
+        "displayName": "종 색 09 whooper swan",
+        "canonical": "#a6d6cc",
+        "tonalRamp": [
+          "#060d0b",
+          "#192926",
+          "#2d4843",
+          "#436a63",
+          "#648c84",
+          "#8faca6",
+          "#baceca",
+          "#e6f1ef"
+        ]
+      },
+      "species-10-amur-falcon": {
+        "role": "tertiary",
+        "displayName": "종 색 10 amur falcon",
+        "canonical": "#b79bd1",
+        "tonalRamp": [
+          "#0e0912",
+          "#2a2032",
+          "#4a3a58",
+          "#6d5681",
+          "#8e77a4",
+          "#ae9cc0",
+          "#cfc3db",
+          "#f2ebf9"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display date",
+        "purpose": "The date over the globe only; 36px on mobile."
+      },
+      "headline": {
+        "displayName": "Species name",
+        "purpose": "Species name on the card, after its number."
+      },
+      "title": {
+        "displayName": "Scene title",
+        "purpose": "Story scene titles."
+      },
+      "section": {
+        "displayName": "Sheet section",
+        "purpose": "Headings inside the tide-table sheet."
+      },
+      "row-name": {
+        "displayName": "Row name",
+        "purpose": "Names in tide rows."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Story scene text."
+      },
+      "body-small": {
+        "displayName": "Body small",
+        "purpose": "Intros, facts line, fact rows."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Row metadata and status words."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Legend, credits, month ticks, globe tags."
+      }
+    },
+    "shadows": [
+      {
+        "name": "overlay-text",
+        "value": "0 1px 3px rgb(27 25 21 / 0.9)",
+        "purpose": "Text shadow on the date block over the globe."
+      },
+      {
+        "name": "region-label",
+        "value": "0 1px 2px rgb(20 18 15 / 0.9), 0 0 8px rgb(20 18 15 / 0.8)",
+        "purpose": "Text shadow on seasonal region names on the globe."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-tide",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Slow tidal ease-out for state transitions, tag fades and the story chevron nudge."
+      },
+      {
+        "name": "colour-change",
+        "value": "200ms",
+        "purpose": "Hover and press colour transitions."
+      },
+      {
+        "name": "story-day-tween",
+        "value": "2400ms ease-in-out (quadratic)",
+        "purpose": "Date flows forward between story scenes; skipped beyond 200 days or under reduced motion."
+      },
+      {
+        "name": "call-bars",
+        "value": "0.9s ease-in-out infinite alternate, 0.11s stagger",
+        "purpose": "Waveform bars while a call plays."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px",
+        "purpose": "Map toggle appears."
+      },
+      {
+        "name": "md",
+        "value": "768px",
+        "purpose": "Globe and 400px sheet sit side by side; speed selector and curve caption appear."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Tab Control",
+      "kind": "nav",
+      "refersTo": "tab-control",
+      "description": "Rule-framed three-part tab control; active part filled Mud Deep, bold Shell.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" aria-selected=\"true\">지금 한국</button><button class=\"ds-tab\">이야기</button><button class=\"ds-tab\">모든 종</button></div>",
+      "css": ".ds-tabs{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid rgb(233 230 223 / .14);background:#3b3833;font-family:var(--font-sans, 'Gothic A1', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif);width:360px}.ds-tab{padding:8px 0;font-size:14px;background:none;border:0;border-radius:0;color:#bab5aa;cursor:pointer;transition:color .2s}.ds-tab:hover{color:#e9e6df}.ds-tab[aria-selected=true]{background:#26241f;color:#e9e6df;font-weight:700}.ds-tab:focus-visible{outline:2px solid #e9e6df;outline-offset:2px}"
+    },
+    {
+      "name": "Tide Rows",
+      "kind": "custom",
+      "refersTo": "tide-row",
+      "description": "The only list form: square zebra rows, odd rows Zebra, focused row Mud Deep, hover Shell 8%.",
+      "html": "<ul class=\"ds-rows\"><li><button class=\"ds-row\"><span class=\"ds-no\"><i style=\"background:#ece8df\"></i>03</span><span><b>저어새</b><small>제주</small></span><span class=\"ds-phase\">머무는 중</span></button></li><li class=\"is-focus\"><button class=\"ds-row\"><span class=\"ds-no\"><i style=\"background:#93a5c2\"></i>04</span><span><b>흑두루미</b><small>순천만</small></span><span class=\"ds-phase\">머무는 중</span></button></li><li><button class=\"ds-row\"><span class=\"ds-no\"><i style=\"background:#bfa07c\"></i>05</span><span><b>재두루미</b><small>철원평야 · 한강하구</small></span><span class=\"ds-phase\">도착하는 중</span></button></li></ul>",
+      "css": ".ds-rows{list-style:none;margin:0;padding:0;background:#3b3833;width:360px;font-family:var(--font-sans, 'Gothic A1', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif)}.ds-rows>li:nth-child(odd){background:rgb(38 36 31 / .5)}.ds-rows>li.is-focus{background:#26241f}.ds-row{display:grid;grid-template-columns:2rem 1fr auto;align-items:center;gap:0 12px;width:100%;padding:10px 12px;border:0;border-radius:0;background:transparent;color:#e9e6df;text-align:left;cursor:pointer;transition:background-color .2s}.ds-row:hover{background:rgb(233 230 223 / .08)}.ds-row:focus-visible{outline:2px solid #e9e6df;outline-offset:2px}.ds-no{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#bab5aa;font-variant-numeric:tabular-nums}.ds-no i{width:8px;height:8px;border-radius:9999px}.ds-row b{display:block;font-size:15px}.ds-row small{display:block;font-size:12px;color:#bab5aa}.ds-phase{font-size:12px;color:#6fa7a3}"
+    },
+    {
+      "name": "Play Disc",
+      "kind": "button",
+      "refersTo": "play-disc",
+      "description": "The one round control: Glasswort Red disc that starts time on the tide band.",
+      "html": "<button class=\"ds-play\" aria-label=\"시간 흐르게 하기\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\"><path d=\"M8 5.5v13l10.5-6.5z\" fill=\"currentColor\"/></svg></button>",
+      "css": ".ds-play{display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:9999px;background:#a8322d;color:#e9e6df;cursor:pointer;transition:background-color .2s}.ds-play:hover{background:#bd3d36}.ds-play:active{background:#93292a}.ds-play:focus-visible{outline:2px solid #e9e6df;outline-offset:2px}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Square Glasswort Red step button for the next story scene.",
+      "html": "<button class=\"ds-btn-primary\">다음 장면</button>",
+      "css": ".ds-btn-primary{padding:8px 20px;border:0;border-radius:0;background:#a8322d;color:#e9e6df;font-family:var(--font-sans, 'Gothic A1', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif);font-size:14px;font-weight:700;cursor:pointer;transition:background-color .2s}.ds-btn-primary:hover{background:#bd3d36}.ds-btn-primary:active{background:#93292a}.ds-btn-primary:focus-visible{outline:2px solid #e9e6df;outline-offset:2px}"
+    },
+    {
+      "name": "Framed Button",
+      "kind": "button",
+      "refersTo": "button-framed",
+      "description": "1px Rule Strong frame on Mud Ink; hover turns the frame Shell. Used for 오늘로 and the sound toggle.",
+      "html": "<button class=\"ds-btn-framed\">오늘로</button> <button class=\"ds-btn-framed\" aria-pressed=\"true\">소리 끄기</button>",
+      "css": ".ds-btn-framed{padding:8px 12px;border:1px solid rgb(233 230 223 / .3);border-radius:0;background:rgb(27 25 21 / .8);color:#e9e6df;font-family:var(--font-sans, 'Gothic A1', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif);font-size:12px;cursor:pointer;transition:border-color .2s}.ds-btn-framed:hover{border-color:#e9e6df}.ds-btn-framed[aria-pressed=true]{border-color:#6fa7a3;background:rgb(47 111 115 / .3)}.ds-btn-framed:focus-visible{outline:2px solid #e9e6df;outline-offset:2px}"
+    },
+    {
+      "name": "Species Card Facts",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "Inline facts line plus two zebra fact rows for breeding and wintering.",
+      "html": "<div class=\"ds-card\"><p class=\"ds-facts\"><b>IUCN NT 준위협</b><span>나그네새</span><span class=\"dim\">몸길이 37–41cm</span></p><ul class=\"ds-frows\"><li><span>번식지</span><span>알래스카 서부 툰드라</span></li><li><span>월동지</span><span>뉴질랜드 · 호주 동부</span></li></ul></div>",
+      "css": ".ds-card{background:#3b3833;padding:20px;width:360px;font-family:var(--font-sans, 'Gothic A1', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif);color:#e9e6df}.ds-facts{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 20px;font-size:13px;font-variant-numeric:tabular-nums}.ds-facts b{color:#e9e6df}.ds-facts .dim{color:#bab5aa}.ds-frows{list-style:none;margin:0;padding:0;font-size:13px}.ds-frows li{display:grid;grid-template-columns:3.5rem 1fr;gap:0 12px;padding:8px 12px;line-height:1.625}.ds-frows li:nth-child(odd){background:rgb(38 36 31 / .5)}.ds-frows li span:first-child{font-weight:700;color:#bab5aa}"
+    },
+    {
+      "name": "Globe Tag",
+      "kind": "chip",
+      "refersTo": "globe-tag",
+      "description": "Label attached to a flying bird: number cell plus name and place, square, 1px frame on Mud Ink.",
+      "html": "<button class=\"ds-tag\"><span class=\"ds-tag-no\">01</span><span class=\"ds-tag-body\"><b>큰뒷부리도요</b><small>뉴질랜드 출발 → 한국 서해안 갯벌 도착</small></span></button>",
+      "css": ".ds-tag{display:inline-flex;align-items:stretch;padding:0;border:1px solid rgb(233 230 223 / .3);border-radius:0;background:rgb(27 25 21 / .86);color:#e9e6df;font-family:var(--font-sans, 'Gothic A1', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif);font-size:11px;line-height:1.25;text-align:left;white-space:nowrap;cursor:pointer;transition:border-color .2s}.ds-tag:hover{border-color:#e9e6df}.ds-tag:focus-visible{outline:2px solid #e9e6df;outline-offset:2px}.ds-tag-no{display:grid;place-items:center;padding:0 .4rem;border-right:1px solid rgb(233 230 223 / .3);font-weight:700;font-variant-numeric:tabular-nums}.ds-tag-body{display:grid;padding:.2rem .45rem}.ds-tag-body small{color:#bab5aa;font-size:10px}"
+    },
+    {
+      "name": "Tide Curve",
+      "kind": "custom",
+      "refersTo": "tide-band",
+      "description": "Full-width time axis: teal water fill, shell line, glasswort-light day cursor.",
+      "html": "<div class=\"ds-band\"><svg viewBox=\"0 0 365 100\" preserveAspectRatio=\"none\"><defs><linearGradient id=\"dsw\" x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#6fa7a3\" stop-opacity=\".85\"/><stop offset=\"1\" stop-color=\"#2f6f73\" stop-opacity=\".35\"/></linearGradient></defs><path d=\"M0,100L0,40C40,40 60,70 90,70S130,20 150,30S200,80 260,80S320,30 365,40L365,100Z\" fill=\"url(#dsw)\"/><path d=\"M0,40C40,40 60,70 90,70S130,20 150,30S200,80 260,80S320,30 365,40\" fill=\"none\" stroke=\"#e9e6df\" stroke-opacity=\".8\" stroke-width=\"1.25\" vector-effect=\"non-scaling-stroke\"/></svg><i class=\"ds-cursor\"></i></div>",
+      "css": ".ds-band{position:relative;height:76px;width:480px;background:#302d28;padding:12px 24px 8px;border-top:1px solid rgb(233 230 223 / .14)}.ds-band svg{width:100%;height:100%;display:block}.ds-cursor{position:absolute;top:12px;bottom:8px;left:62%;width:2px;background:#e0705f}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The West Sea Tide Table",
+    "overview": "The whole interface is a tide table printed for a mudflat. A year of migration is read the way a fisher reads 물때표: a band of water rising and falling along the bottom of the screen, a square-cornered table of rows painted alternately in mud tones on the right, and numbers set in columns. The 3D globe sits in the open, wet and silver-grey like the flats after the ebb, and it carries the colour only when something is in focus.\n\nOne bold gothic carries everything, from the 60px date to the 11px credit. Separation comes from tone, never from hairlines: rows alternate between two muds, the active tab is cut from the deepest mud, and the only lines are 1px frames around controls and tags. Corners are square everywhere except the play disc and the small species colour dots. There is no serif, no glass blur, no rounded card and no ruled list.\n\nGlasswort red is rationed to \"today\" and the primary action, so the eye always finds the play disc and the date cursor first. Tide teal belongs to water: the sea, the curve, and the phase of a bird's stay. At rest the routes and distributions on the globe are pressed towards silt so the earth stays in the table's palette; the focused species alone shows its own colour.",
+    "keyCharacteristics": [
+      "Dark mud ground (#26241f behind, #3b3833 sheet), shell-white text, one gothic family at 400 to 800.",
+      "Square zebra rows as the only list form; focused row in the deepest mud, hover a faint shell wash.",
+      "A rule-framed three-part tab control with the active part filled in mud-deep and set bold.",
+      "A tide curve of teal water along the full width as the time axis, with a glasswort cursor.",
+      "A wet-flat globe: procedural noise breaks up the flats, a ripple sheen moves across them, glasswort tints them in autumn.",
+      "Colour withheld at rest: routes and ranges lerp towards silt until a species is focused."
+    ],
+    "rules": [
+      {
+        "name": "The Two Reds Rule",
+        "body": "Glasswort Red fills; Glasswort Light draws. Use the full red only as the fill of the primary action, and the light red only for lines, cursors and small marks. Never use either as decoration or for a heading.",
+        "section": "colors"
+      },
+      {
+        "name": "The Water Is Teal Rule",
+        "body": "Teal means water or a bird's tidal phase (arriving, staying, leaving). Do not use it for generic links or chrome.",
+        "section": "colors"
+      },
+      {
+        "name": "The Silt At Rest Rule",
+        "body": "On the globe, every species colour is pulled towards Silt at rest (45%) and further when another species is focused (70%). Only the focused species shows its true colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Gothic Rule",
+        "body": "Every piece of text is Gothic A1. No serif heading, no second family, no system display face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Column Numbers Rule",
+        "body": "Dates, counts, species numbers and durations are set with tabular figures so they line up like a printed table.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Mud Rule",
+        "body": "Panels and controls never cast shadows and never blur what is behind them. Lift comes from a deeper or more opaque mud.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Table Rule",
+        "body": "Containers, rows and buttons have square corners. A circle means either \"play\" or \"this species' colour\"; nothing else is round.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** separate list rows by alternating Zebra and Mud fills, with square corners and no gap.",
+      "**Do** mark the active part of a framed control by filling it Mud Deep and setting the text bold in Shell.",
+      "**Do** keep Glasswort Red for the play disc and the primary step button, and Glasswort Light for today, the viewed-day cursor and hotspot marks.",
+      "**Do** pair every species colour with its two-digit number and name.",
+      "**Do** set dates, counts and species numbers with tabular figures in Gothic A1.",
+      "**Do** tone globe colours towards Silt at rest and give the true colour only to the focused species.",
+      "**Do** lift overlays with opaque or translucent Mud Ink plates, never with shadows.",
+      "**Do** use the slow tide ease (cubic-bezier(0.16, 1, 0.3, 1)) for state transitions and one camera flight per view change."
+    ],
+    "donts": [
+      "**Don't** use a serif or any second typeface.",
+      "**Don't** separate list rows with hairline rules or put each row in its own box.",
+      "**Don't** round containers, rows, buttons or tags; circles are only the play disc and species dots.",
+      "**Don't** use backdrop blur or frosted glass panels.",
+      "**Don't** use box shadows on panels, buttons or tags.",
+      "**Don't** use Glasswort Red as decoration, a heading colour or a large fill.",
+      "**Don't** add per-element entrance animations."
+    ]
+  }
+}
