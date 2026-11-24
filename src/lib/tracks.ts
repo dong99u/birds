@@ -2,7 +2,7 @@ import type { Feature, FeatureCollection, MultiLineString, Point } from "geojson
 import type { LngLat, Track } from "@/data/types";
 import { densify, interpolateGreatCircle, splitAtAntimeridian } from "./geo";
 
-interface Segment {
+export interface Segment {
   fromDay: number;
   toDay: number;
   from: LngLat;
@@ -14,7 +14,7 @@ interface Segment {
 
 const segmentCache = new Map<string, Segment[]>();
 
-function segmentsOf(track: Track): Segment[] {
+export function segmentsOf(track: Track): Segment[] {
   const cached = segmentCache.get(track.id);
   if (cached) return cached;
   const segments = track.points.slice(1).map((p, i) => {
@@ -34,7 +34,7 @@ function segmentsOf(track: Track): Segment[] {
   return segments;
 }
 
-function segmentAt(segments: Segment[], day: number): number {
+export function segmentAt(segments: Segment[], day: number): number {
   const i = segments.findIndex((s) => day < s.toDay);
   return i === -1 ? segments.length - 1 : i;
 }

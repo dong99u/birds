@@ -1,15 +1,237 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --font-sans: var(--font-text), "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+  --font-display: var(--font-text), "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 }
 
+/* 서해 물때표: 젖은 갯벌 진흙, 은회 갯벌, 조개껍질 흰색, 물빛 청록, 칠면초 붉은색 */
+@theme {
+  --color-mud: #3b3833;
+  --color-mud-deep: #26241f;
+  --color-mud-ink: #1b1915;
+  --color-silt: #8c8a82;
+  --color-shell: #e9e6df;
+  --color-shell-dim: #bab5aa;
+  --color-tide: #2f6f73;
+  --color-tide-light: #6fa7a3;
+  --color-glasswort: #a8322d;
+  --color-glasswort-light: #e0705f;
+  --color-glasswort-hover: #bd3d36;
+  --color-glasswort-pressed: #93292a;
+  --color-mud-band: #302d28;
+  --ease-tide: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: dark;
+  --rule: rgb(233 230 223 / 0.14);
+  --rule-strong: rgb(233 230 223 / 0.3);
+}
+
+html,
 body {
-  background: #020617;
-  color: #f1f5f9;
+  background: var(--color-mud-deep);
+  color: var(--color-shell);
   font-family: var(--font-sans);
 }
 
-.maplibregl-ctrl-attrib {
+::selection {
+  background: var(--color-tide);
+  color: var(--color-shell);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-shell);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(233 230 223 / 0.25) transparent;
+}
+
+a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 물때표 격자: 각진 행을 진흙빛으로 번갈아 칠한다. 괘선도 상자도 쓰지 않는다 */
+.tide-rows > li:nth-child(odd) {
+  background: rgb(38 36 31 / 0.5);
+}
+
+.tide-rows > li.is-focus {
+  background: var(--color-mud-deep);
+}
+
+/* 지구 너머: 해 질 녘 갯벌 위 하늘 */
+.tide-sky {
+  background:
+    radial-gradient(120% 90% at 38% 46%, #423f38 0%, #3b3833 55%, #35322d 100%);
+}
+
+.globe-canvas,
+.globe-labels {
+  position: absolute;
+  inset: 0;
+}
+
+.globe-canvas {
+  touch-action: none;
+  cursor: grab;
+}
+
+.globe-canvas:active {
+  cursor: grabbing;
+}
+
+.globe-labels {
+  pointer-events: none;
+}
+
+.globe-anchor {
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+.globe-anchor > * {
+  position: absolute;
+  left: 14px;
+  top: 0;
+  transform: translateY(-50%);
+}
+
+/* 날고 있는 새의 이름표: 종 번호 + 이름 + 지금 있는 곳 */
+.globe-tag {
+  pointer-events: auto;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  border: 1px solid var(--rule-strong);
+  background: rgb(27 25 21 / 0.86);
+  color: var(--color-shell);
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: left;
+  white-space: nowrap;
+  transition: opacity 0.4s var(--ease-tide), border-color 0.2s;
+}
+
+/* 비켜 놓은 이름표는 가는 선으로 새와 잇는다 */
+.globe-tag.is-shifted::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: calc(50% - var(--dy));
+  width: 14px;
+  height: var(--dy);
+  border-left: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.globe-tag:hover {
+  border-color: var(--color-shell);
+}
+
+.is-dim > .globe-tag {
+  opacity: 0.35;
+}
+
+.globe-tag__no {
+  display: grid;
+  place-items: center;
+  padding: 0 0.4rem;
+  border-right: 1px solid var(--rule-strong);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.globe-tag__body {
+  display: grid;
+  padding: 0.2rem 0.45rem;
+}
+
+.globe-tag__name {
+  font-weight: 700;
+}
+
+.globe-tag__place {
+  color: var(--color-shell-dim);
   font-size: 10px;
+}
+
+/* 탐조지 말뚝 이름표 */
+.globe-pin {
+  pointer-events: auto;
+  display: flex;
+  gap: 0.35rem;
+  align-items: baseline;
+  left: 8px;
+  padding: 0.12rem 0.4rem;
+  border: 1px solid var(--rule);
+  background: rgb(27 25 21 / 0.8);
+  color: var(--color-shell-dim);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.globe-pin.is-active {
+  border-color: var(--color-glasswort-light);
+  color: var(--color-shell);
+}
+
+.globe-pin__count {
+  color: var(--color-glasswort-light);
+  font-weight: 700;
+}
+
+/* 초점 종의 계절 지역 이름 */
+.globe-region {
+  color: var(--color-shell);
+  opacity: var(--presence, 1);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-shadow:
+    0 1px 2px rgb(20 18 15 / 0.9),
+    0 0 8px rgb(20 18 15 / 0.8);
+  white-space: nowrap;
+}
+
+.globe-anchor > .globe-region {
+  left: 0;
+  top: 10px;
+  transform: translateX(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@keyframes call {
+  from {
+    transform: scaleY(0.35);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (max-width: 767px) {
+  .globe-tag__place {
+    display: none;
+  }
 }

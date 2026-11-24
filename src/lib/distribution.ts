@@ -98,7 +98,7 @@ export interface KoreaPresence {
   regionNames: string[];
 }
 
-function koreaScore(species: Species, day: number): number {
+export function koreaScore(species: Species, day: number): number {
   return Math.max(0, ...species.regions.filter((r) => r.inKorea).map((r) => regionPresence(r, day)));
 }
 

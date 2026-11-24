@@ -1,0 +1,42 @@
+{
+  "bar-tailed-godwit": {
+    "src": "/audio/calls/bar-tailed-godwit.m4a",
+    "kind": "울음소리",
+    "artist": "Lauri Hallikainen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:XC234849-Default_Project.ogg",
+    "changes": "원본 94–109초 구간을 잘라 저음 잡음을 줄이고 음량을 맞춤",
+    "duration": 15
+  },
+  "barn-swallow": {
+    "src": "/audio/calls/barn-swallow.m4a",
+    "kind": "노랫소리",
+    "artist": "Jonathon Jongsma",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hirundo_rustica_-_Barn_Swallow_XC83449.mp3",
+    "changes": "원본 0.5–17.5초 구간을 잘라 저음 잡음을 줄이고 음량을 맞춤",
+    "duration": 17
+  },
+  "whooper-swan": {
+    "src": "/audio/calls/whooper-swan.m4a",
+    "kind": "울음소리",
+    "artist": "Olivier Grimm",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cygnus_cygnus_-_Whooper_Swan_XC561008.mp3",
+    "changes": "원본 0.5–13.5초 구간을 잘라 저음 잡음을 줄이고 음량을 맞춤",
+    "duration": 13
+  },
+  "amur-falcon": {
+    "src": "/audio/calls/amur-falcon.m4a",
+    "kind": "울음소리",
+    "artist": "Mike Prince",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Falco_amurensis_-_Amur_Falcon_XC342709.mp3",
+    "changes": "원본 2–16초 구간을 잘라 1kHz 이하 저음 잡음을 걸러내고 음량을 맞춤",
+    "duration": 14
+  }
+}
