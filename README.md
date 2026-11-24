@@ -19,6 +19,7 @@ npm run dev
 | `src/lib/` | 날짜 계산, 분포 생성, 대권 경로와 날짜변경선 처리 |
 | `src/components/` | 지구본, 시간 슬라이더, 패널, 종 카드 |
 | `scripts/fetch-media.mjs` | Wikimedia에서 종 사진과 라이선스 정보를 가져온다 |
+| `scripts/ebirdst/` | eBird Status & Trends 주간 개체량을 종별 JSON으로 바꾼다. 로컬 미리보기 전용이다([데이터 출처](docs/data-sources.md)) |
 
 ## 데이터 주의
 

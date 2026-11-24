@@ -50,6 +50,21 @@ Wikipedia API는 요청이 몰리면 HTTP 429를 돌려준다. 스크립트는 �
 
 > This material uses data from the eBird Status and Trends Project at the Cornell Lab of Ornithology, eBird.org. Any opinions, findings, and conclusions or recommendations expressed in this material are those of the author(s) and do not necessarily reflect the views of the Cornell Lab of Ornithology.
 
+#### 로컬 미리보기 파이프라인
+
+허가를 기다리는 동안 로컬에서만 실제 분포를 본다. R, `ebirdst`, `terra`가 필요하다(Homebrew: `brew install r gdal proj geos udunits`, R에서 `install.packages(c("terra", "ebirdst", "jsonlite"))`).
+
+```sh
+scripts/ebirdst/run.sh
+NEXT_PUBLIC_DATA_SOURCE=ebirdst npm run dev
+```
+
+- `run.sh`는 `.env.local`의 `EBIRDST_KEY`를 환경 변수로 R에 넘긴다. 키를 출력하지 않는다.
+- 원본 GeoTIFF는 `data/ebirdst/`에, 변환 결과는 `public/data/st/`에 쓴다. 둘 다 `.gitignore` 대상이다. 이미 받은 파일은 다시 받지 않는다.
+- 27 km 주간 상대 개체량을 경도 20~180, -180~-140, 위도 -50~80으로 자르고, 종마다 0이 아닌 값의 99백분위로 나눠 0~255로 양자화한다. 파일이 2 MB를 넘으면 칸을 2x2씩 묶는다.
+- 2023판에는 흑두루미, 재두루미, 가창오리 모델이 없다. 이 세 종은 근사 분포를 계속 쓴다.
+- 플래그가 없으면 앱은 근사 분포만 쓴다. 플래그를 켜면 화면 아래에 면책 문구, Status & Trends 링크, "로컬 미리보기, 공개 허가 대기 중" 표시가 붙는다.
+
 #### 허가를 받지 못하면
 
 다음 대안 중에서 고른다.
