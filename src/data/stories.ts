@@ -1,0 +1,151 @@
+import type { Story } from "./types";
+
+export const STORIES: Story[] = [
+  {
+    id: "godwit",
+    title: "1만 1천 km, 쉬지 않고",
+    subtitle: "큰뒷부리도요의 태평양 횡단",
+    steps: [
+      {
+        title: "남반구의 여름",
+        body: "1월, 뉴질랜드 갯벌. 큰뒷부리도요는 북반구가 겨울인 동안 이곳에서 먹이를 먹으며 지냅니다.",
+        speciesId: "bar-tailed-godwit",
+        day: "02-01",
+        camera: { center: [174, -37], zoom: 3.8 },
+      },
+      {
+        title: "적도를 넘어 북쪽으로",
+        body: "3월 중순, 몸무게를 크게 불린 새들이 북쪽으로 출발합니다. 서해 갯벌까지 약 1만 km를 쉬지 않고 날아갑니다.",
+        speciesId: "bar-tailed-godwit",
+        day: "03-20",
+        camera: { center: [150, 0], zoom: 1.6 },
+      },
+      {
+        title: "서해 갯벌, 유일한 주유소",
+        body: "한국과 중국의 서해 갯벌에서 5~6주 동안 갯지렁이와 조개를 먹으며 다음 비행을 준비합니다. 이 갯벌이 없으면 알래스카까지 갈 수 없습니다.",
+        speciesId: "bar-tailed-godwit",
+        day: "04-15",
+        camera: { center: [125, 37.5], zoom: 4.2 },
+      },
+      {
+        title: "알래스카 툰드라",
+        body: "5월 중순 알래스카 서부에 도착해 짧은 여름 동안 번식합니다.",
+        speciesId: "bar-tailed-godwit",
+        day: "06-20",
+        camera: { center: [-162, 63], zoom: 3.4 },
+      },
+      {
+        title: "태평양을 한 번에",
+        body: "9월 초, 알래스카를 떠난 새는 먹지도 쉬지도 않고 8~11일을 날아 뉴질랜드로 곧장 돌아갑니다. 새가 한 번에 나는 거리로는 가장 긴 기록에 속합니다.",
+        speciesId: "bar-tailed-godwit",
+        day: "09-06",
+        camera: { center: [-175, 12], zoom: 1.5 },
+      },
+      {
+        title: "다시 뉴질랜드",
+        body: "1년 동안 지구를 한 바퀴 돌듯 3만 km 가까이 날아 다시 같은 갯벌로 돌아왔습니다.",
+        speciesId: "bar-tailed-godwit",
+        day: "09-25",
+        camera: { center: [-178, 10], zoom: 1.2 },
+      },
+    ],
+  },
+  {
+    id: "baikal-teal",
+    title: "한국이 지키는 오리",
+    subtitle: "가창오리의 겨울",
+    steps: [
+      {
+        title: "시베리아의 여름",
+        body: "가창오리는 동시베리아의 넓은 습지에 흩어져 번식합니다.",
+        speciesId: "baikal-teal",
+        day: "07-01",
+        camera: { center: [135, 62], zoom: 2.5 },
+      },
+      {
+        title: "천수만의 군무",
+        body: "10월 중순, 가창오리가 천수만으로 몰려옵니다. 해 질 녘 수십만 마리가 한꺼번에 날아오르는 군무가 펼쳐집니다.",
+        speciesId: "baikal-teal",
+        day: "10-28",
+        camera: { center: [126.6, 36.3], zoom: 6.3 },
+      },
+      {
+        title: "남쪽으로 내려가며",
+        body: "날이 추워지면 저수지가 얼지 않은 남쪽으로 옮겨 갑니다. 금강하구, 고창, 영암·해남이 주요 월동지입니다.",
+        speciesId: "baikal-teal",
+        day: "12-20",
+        camera: { center: [126.6, 35.4], zoom: 6.3 },
+      },
+      {
+        title: "세계 개체군 대부분이 한국에",
+        body: "전 세계 가창오리 대부분이 한국에서 겨울을 납니다. 한국의 저수지와 논이 이 종의 운명을 쥐고 있는 셈입니다.",
+        speciesId: "baikal-teal",
+        day: "01-20",
+        camera: { center: [127.5, 36], zoom: 5 },
+      },
+    ],
+  },
+  {
+    id: "great-knot",
+    title: "갯벌이 사라지면",
+    subtitle: "붉은어깨도요와 서해",
+    steps: [
+      {
+        title: "호주 북서부의 겨울",
+        body: "붉은어깨도요는 호주 북서부 로벅만과 80마일 해변에서 겨울을 납니다.",
+        speciesId: "great-knot",
+        day: "02-15",
+        camera: { center: [122, -18], zoom: 4 },
+      },
+      {
+        title: "서해까지 한 번에",
+        body: "3월 말 호주를 떠나 약 5천 km를 쉬지 않고 날아 서해 갯벌에 도착합니다.",
+        speciesId: "great-knot",
+        day: "04-01",
+        camera: { center: [125, 10], zoom: 1.8 },
+      },
+      {
+        title: "새만금, 사라진 기착지",
+        body: "새만금 갯벌은 붉은어깨도요의 가장 중요한 기착지 중 하나였습니다. 2006년 방조제로 갯벌이 막힌 뒤 이 일대를 쓰던 붉은어깨도요가 크게 줄어든 것이 연구로 보고됐습니다.",
+        speciesId: "great-knot",
+        day: "04-20",
+        camera: { center: [126.5, 35.8], zoom: 6.5 },
+      },
+      {
+        title: "번식지로",
+        body: "살아남은 새들은 동시베리아 산지 툰드라로 올라가 번식합니다. 다음 세대도 같은 갯벌이 필요합니다.",
+        speciesId: "great-knot",
+        day: "06-20",
+        camera: { center: [150, 55], zoom: 2.2 },
+      },
+    ],
+  },
+  {
+    id: "spoonbill",
+    title: "서해에서 태어나는 새",
+    subtitle: "저어새의 1년",
+    steps: [
+      {
+        title: "대만에서 보내는 겨울",
+        body: "저어새 무리 상당수가 대만 타이난 해안에서 겨울을 납니다.",
+        speciesId: "black-faced-spoonbill",
+        day: "01-15",
+        camera: { center: [120.5, 24], zoom: 5 },
+      },
+      {
+        title: "강화도로 돌아오다",
+        body: "3월 말, 저어새가 한국 서해안으로 돌아옵니다. 인천·강화 일대 무인도와 갯벌이 세계 최대 번식지입니다.",
+        speciesId: "black-faced-spoonbill",
+        day: "05-15",
+        camera: { center: [126.4, 37.4], zoom: 6.8 },
+      },
+      {
+        title: "남쪽으로",
+        body: "10월 말, 그해 태어난 어린 새들과 함께 대만·홍콩·일본·베트남으로 흩어져 내려갑니다.",
+        speciesId: "black-faced-spoonbill",
+        day: "10-30",
+        camera: { center: [122, 29], zoom: 3.8 },
+      },
+    ],
+  },
+];
